@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>Tablero de Pobreza en México</title>
+        <script type="text/javascript"
+            src="https://www.gstatic.com/charts/loader.js"></script>
+        <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    h1 {
+      text-align: center;
+    }
+    .chart-container {
+      width: 45%;
+      margin: 2%;
+      float: left;
+    }
+    .clearfix::after {
+      content: "";
+      clear: both;
+      display: table;
+    }
+  </style>
+
+        <script type="text/javascript">
+    // Cargar la librería de Google Charts
+    google.charts.load('current', {'packages':['corechart', 'bar', 'geochart']});
+    google.charts.setOnLoadCallback(drawCharts);
+
+    function drawCharts() {
+
+      // 1. Gráfico de Línea: Evolución de pobreza
+      var lineData = new google.visualization.DataTable();
+      lineData.addColumn('number', 'Año');
+      lineData.addColumn('number', 'Pobreza (%)');
+      lineData.addColumn('number', 'Pobreza extrema (%)');
+      lineData.addRows([
+        [2008, 44.4, 11.0],
+        [2010, 46.1, 12.0],
+        [2012, 44.4, 12.5],
+        [2014, 43.6, 11.3],
+        [2016, 43.6, 9.4],
+        [2018, 41.9, 7.4]
+      ]);
+      var lineOptions = {
+        title: 'Evolución de pobreza en México (2008-2018)',
+        curveType: 'function',
+        legend: { position: 'bottom' }
+      };
+      var lineChart = new google.visualization.LineChart(document.getElementById('lineChart'));
+      lineChart.draw(lineData, lineOptions);
+
+      // 2. Gráfico de Barras: Número de personas en pobreza
+      var barData = google.visualization.arrayToDataTable([
+        ['Año', 'Pobreza (millones)', 'Pobreza extrema (millones)'],
+        [2008, 49.5, 12.3],
+        [2010, 51.5, 13.3],
+        [2012, 50.1, 14.1],
+        [2014, 49.3, 12.8],
+        [2016, 50.3, 10.9],
+        [2018, 52.4, 9.3]
+      ]);
+      var barOptions = {
+        title: 'Número de personas en pobreza',
+        legend: { position: 'bottom' },
+        chartArea: {width: '70%'},
+        bars: 'vertical'
+      };
+      var barChart = new google.visualization.ColumnChart(document.getElementById('barChart'));
+      barChart.draw(barData, barOptions);
+
+      // 3. Barras comparativas por estado
+      var stateData = google.visualization.arrayToDataTable([
+        ['Estado', 'Pobreza (%)'],
+        ['Aguascalientes', 25.1],
+        ['Hidalgo', 30.2],
+        ['Tlaxcala', 28.5]
+      ]);
+      var stateOptions = {
+        title: 'Pobreza por estado (2018)',
+        legend: { position: 'none' },
+        chartArea: {width: '70%'}
+      };
+      var stateChart = new google.visualization.ColumnChart(document.getElementById('barStateChart'));
+      stateChart.draw(stateData, stateOptions);
+
+      // 4. Pastel: Pobreza por zona
+      var pieData = google.visualization.arrayToDataTable([
+        ['Zona', 'Pobreza (%)'],
+        ['Rural', 55.3],
+        ['Urbana', 37.6]
+      ]);
+      var pieOptions = {
+        title: 'Distribución de pobreza por zona (2018)',
+        legend: { position: 'bottom' }
+      };
+      var pieChart = new google.visualization.PieChart(document.getElementById('pieChart'));
+      pieChart.draw(pieData, pieOptions);
+
+      // 5. Mapa: Pobreza por estado
+      var geoData = google.visualization.arrayToDataTable([
+        ['Estado', 'Pobreza (%)'],
+        ['Mexico', 41.9],       // Valores de ejemplo generales si no se tiene exacto por estado
+        ['Chiapas', 76.4],
+        ['Guerrero', 66.5],
+        ['Oaxaca', 66.4],
+        ['Veracruz', 61.8]
+      ]);
+      var geoOptions = {
+        region: 'MX',
+        displayMode: 'regions',
+        resolution: 'provinces',
+        colorAxis: {colors: ['#FFA500', '#FF0000']},
+        legend: 'bottom'
+      };
+      var geoChart = new google.visualization.GeoChart(document.getElementById('geoChart'));
+      geoChart.draw(geoData, geoOptions);
+    }
+  </script>
+    </head>
+
+    <body>
+        <h1>Tablero de Pobreza en México (2008-2018)</h1>
+        <div class="clearfix">
+            <div class="chart-container" id="lineChart"></div>
+            <div class="chart-container" id="barChart"></div>
+            <div class="chart-container" id="barStateChart"></div>
+            <div class="chart-container" id="pieChart"></div>
+            <div class="chart-container" id="geoChart"
+                style="height:400px;"></div>
+        </div>
+    </body>
+</html>
